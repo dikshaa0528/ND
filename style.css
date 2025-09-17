@@ -1,0 +1,209 @@
+
+    body {
+      background: #e0e5ec; /* Light gray background for neumorphism feel */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden; /* Hide horizontal scrollbar from Swiper's 3D effect */
+    }
+
+    .swiper-container {
+      width: 100%;
+      height: 400px; /* Adjust height as needed */
+      overflow: visible; /* Allow slides to appear outside container boundaries */
+    }
+
+  .swiper-slide { width: 700px; /* Width of the main card */ height: 350px; /* Height of the main card */ border-radius: 20px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.3)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; box-sizing: border-box; transition: all 0.5s ease; /* Smooth transitions for all properties */ transform-origin: center; position: relative; }
+  
+  .swiper-slide img {
+  width: 100%;              /* 🔥 card ke width ke barabar */
+  height: 50%;              /* 🔥 card height ka aadha */
+  object-fit: cover;        /* image ko crop karke fill karega */
+  border-radius: 15px 15px 0 0; /* card ke upar rounded */
+  margin-bottom: 15px;
+}
+
+    /* Gradient overlay for active card */
+    .swiper-slide-active .card-content {
+      position: relative;
+      background: linear-gradient(135deg, #8A2BE2, #00BFFF); /* Purple to Blue gradient */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-bottom: 5px; /* Adjust if needed for underline effect */
+      display: inline-block;
+    }
+
+    .swiper-slide-active .card-content::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #8A2BE2, #00BFFF);
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+    }
+    
+    .swiper-slide-active .card-content:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+
+
+    .swiper-slide:not(.swiper-slide-active) {
+      opacity: 0.8;
+      transform: scale(0.8); /* Scale down non-active slides */
+    }
+
+    .swiper-slide-prev,
+    .swiper-slide-next {
+      filter: grayscale(10%); /* Subtle desaturation for inactive slides */
+    }
+
+    /* Navigation buttons */
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #6366f1; /* Tailwind indigo-600 */
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      transform: scale(1.05);
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+      font-size: 26px !important;
+      font-weight: bold;
+    }
+
+    /* Pagination dots */
+    .swiper-pagination-bullet {
+      background: #cbd5e1; /* Tailwind gray-300 */
+      opacity: 1;
+      transition: background 0.3s ease;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #6366f1; /* Tailwind indigo-600 */
+    }
+
+    /* Specific styles for the card content based on Lightswind UI example */
+    .card-title {
+      font-size: 2.5rem; /* Larger title */
+      font-weight: 800;
+      letter-spacing: -0.05em; /* Tighter letter spacing */
+      line-height: 1.1;
+    }
+    .card-subtitle {
+      font-size: 1.25rem;
+      font-weight: 600;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+    .card-description {
+      font-size: 1rem;
+      color: #334155; /* Tailwind slate-700 */
+      margin-top: 15px;
+      line-height: 1.6;
+      max-width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .tag {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-radius: 9999px; /* Full rounded */
+      padding: 6px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #4a5568; /* Tailwind gray-700 */
+      margin: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .tag:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+    .tags-container {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .explore-button {
+        background: linear-gradient(45deg, #00BFFF, #8A2BE2); /* Blue to Purple gradient */
+        color: white;
+        padding: 15px 30px;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-top: 30px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        position: relative; /* For the subtle glow effect */
+        overflow: hidden;
+    }
+    .explore-button:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    }
+    .explore-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .explore-button:hover::before {
+        opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .swiper-slide {
+      width: 90%;
+      height: auto;
+      padding: 20px;
+    }
+    .swiper-slide img {
+      height: 60px !important; /* Mobile me thoda chhota */
+    }
+      .card-title {
+        font-size: 1.8rem;
+      }
+      .card-subtitle {
+        font-size: 1rem;
+      }
+      .card-description {
+        font-size: 0.9rem;
+      }
+      .explore-button {
+        padding: 10px 20px;
+        font-size: 1rem;
+      }
+    }
+  
